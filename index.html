@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevAtlas — Your Technical Knowledge Base</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── SIDEBAR ─────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-mark">DA</span>
+      <span class="logo-text">DevAtlas</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">&#9776;</button>
+  </div>
+
+  <div class="sidebar-search">
+    <input type="text" id="searchInput" placeholder="Search topics…" autocomplete="off" />
+    <span class="search-icon">⌕</span>
+  </div>
+
+  <nav class="topic-nav" id="topicNav">
+    <div class="nav-label">TOPICS</div>
+    <!-- populated by JS -->
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="btn-outline" id="exportBtn">↗ Share / Export</button>
+    <button class="btn-outline" id="newTopicBtn">＋ New Topic</button>
+  </div>
+</aside>
+
+<!-- ── MAIN ────────────────────────────────────────────── -->
+<main class="main" id="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="breadcrumb" id="breadcrumb">Home</div>
+    <div class="topbar-actions">
+      <button class="pill-btn active" id="viewToggle" data-mode="read">✎ Edit</button>
+      <button class="pill-btn" id="themeToggle">◑</button>
+    </div>
+  </header>
+
+  <!-- HOME / DASHBOARD VIEW -->
+  <section class="view" id="homeView">
+    <div class="hero">
+      <p class="hero-eyebrow">YOUR KNOWLEDGE ATLAS</p>
+      <h1 class="hero-title">Capture.<br/><em>Structure.</em><br/>Share.</h1>
+      <p class="hero-sub">A personal wiki for your technical learnings — organised by topic, ready to share with peers.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" id="heroNewTopic">＋ Start a new topic</button>
+        <button class="btn-ghost" id="heroBrowse">Browse your atlas →</button>
+      </div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="recent-section">
+      <h2 class="section-title">Recently Updated</h2>
+      <div class="card-grid" id="recentGrid"></div>
+    </div>
+  </section>
+
+  <!-- TOPIC VIEW (READ) -->
+  <section class="view hidden" id="topicView">
+    <div class="topic-header">
+      <div class="topic-meta">
+        <span class="topic-tag" id="tvTag"></span>
+        <span class="topic-date" id="tvDate"></span>
+      </div>
+      <h1 class="topic-title" id="tvTitle"></h1>
+      <p class="topic-desc" id="tvDesc"></p>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="tvProgress"></div></div>
+        <span class="progress-label" id="tvProgressLabel"></span>
+      </div>
+    </div>
+
+    <div class="sections-list" id="tvSections"></div>
+
+    <div class="topic-actions-bar">
+      <button class="btn-primary" id="editTopicBtn">✎ Edit Topic</button>
+      <button class="btn-outline" id="shareTopicBtn">↗ Share</button>
+      <button class="btn-danger" id="deleteTopicBtn">✕ Delete</button>
+    </div>
+  </section>
+
+  <!-- TOPIC EDITOR -->
+  <section class="view hidden" id="editorView">
+    <div class="editor-header">
+      <h2 class="editor-title" id="editorTitle">New Topic</h2>
+    </div>
+
+    <div class="editor-form">
+      <div class="form-row">
+        <label>Topic Name</label>
+        <input type="text" id="efName" placeholder="e.g. Retrieval-Augmented Generation" />
+      </div>
+      <div class="form-row two-col">
+        <div>
+          <label>Category</label>
+          <select id="efCategory">
+            <option value="AI & ML">AI & ML</option>
+            <option value="System Design">System Design</option>
+            <option value="Data Engineering">Data Engineering</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Backend">Backend</option>
+            <option value="DevOps">DevOps</option>
+            <option value="Security">Security</option>
+            <option value="Databases">Databases</option>
+            <option value="Algorithms">Algorithms</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Mastery Level</label>
+          <select id="efLevel">
+            <option value="10">Just started (10%)</option>
+            <option value="30">Beginner (30%)</option>
+            <option value="50">Intermediate (50%)</option>
+            <option value="70">Advanced (70%)</option>
+            <option value="90">Expert (90%)</option>
+            <option value="100">Mastered (100%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Short Description</label>
+        <input type="text" id="efDesc" placeholder="One-line summary of what this topic covers" />
+      </div>
+
+      <!-- SECTIONS -->
+      <div class="sections-editor" id="sectionsEditor">
+        <div class="sections-editor-header">
+          <h3>Content Sections</h3>
+          <button class="btn-outline small" id="addSectionBtn">＋ Add Section</button>
+        </div>
+        <div id="sectionsList"></div>
+      </div>
+
+      <!-- RESOURCES -->
+      <div class="resources-editor">
+        <div class="sections-editor-header">
+          <h3>Resources & Links</h3>
+          <button class="btn-outline small" id="addResourceBtn">＋ Add Resource</button>
+        </div>
+        <div id="resourcesList"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" id="saveTopicBtn">✓ Save Topic</button>
+        <button class="btn-ghost" id="cancelEditBtn">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARE VIEW -->
+  <section class="view hidden" id="shareView">
+    <div class="share-container">
+      <h2>Share Topic</h2>
+      <p>Copy the link below or export as Markdown to share with peers.</p>
+      <div class="share-url-box">
+        <input type="text" id="shareUrl" readonly />
+        <button class="pill-btn" id="copyUrlBtn">Copy</button>
+      </div>
+      <div class="share-divider">— or —</div>
+      <button class="btn-primary" id="downloadMdBtn">⬇ Download as Markdown</button>
+      <button class="btn-outline" id="backFromShare">← Back</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: New Topic Quick-Start -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
